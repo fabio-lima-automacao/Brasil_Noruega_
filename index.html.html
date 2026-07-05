@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palpite Brasil x Noruega</title>
+  <style>
+    :root {
+      --bg: #0b1830;
+      --panel: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --text: #f1f5f9;
+      --muted: #a5b5d1;
+      --action: #16a34a;
+      --action-hover: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      background: linear-gradient(180deg, #0b1830 0%, #071026 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .page {
+      width: min(100%, 940px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(8, 16, 35, 0.94);
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.36);
+    }
+    .hero {
+      padding: 36px 42px;
+      display: grid;
+      gap: 18px;
+      text-align: center;
+    }
+    .flags {
+      display: inline-flex;
+      gap: 18px;
+      font-size: 3rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      line-height: 1.02;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+    .content {
+      display: grid;
+      gap: 26px;
+      padding: 0 42px 42px;
+    }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      gap: 22px;
+    }
+    .box strong { color: #ffffff; }
+    label {
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    input {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 14px 16px;
+      font-size: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    button,
+    .link-button {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    button {
+      background: linear-gradient(135deg, var(--action), #4ade80);
+      color: #081e0d;
+    }
+    button:hover,
+    .link-button:hover { transform: translateY(-2px); }
+    .info {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+    .payment {
+      display: grid;
+      gap: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .payment strong { color: #ffffff; }
+    .key-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .key-value {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      font-family: monospace;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+    .copy {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .copy:hover { background: rgba(255,255,255,0.08); }
+    .success {
+      display: none;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(22, 163, 74, 0.32);
+      color: #ecfdf5;
+      line-height: 1.6;
+    }
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--action);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="flags" aria-label="Bandeiras Brasil e Noruega">🇧🇷 <span>×</span> 🇳🇴</div>
+      <h1>Palpite Brasil x Noruega</h1>
+      <p>Envie seu palpite e receba abaixo o link para abrir seu registro. Acesse também a planilha de palpites em Excel com previsões de 3x0 e outros resultados.</p>
+    </section>
+
+    <section class="content">
+      <div class="box">
+        <form id="palpiteForm">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" placeholder="Seu nome completo" required />
+
+          <div class="grid-2">
+            <label for="placarBrasil">
+              Placar Brasil
+              <input id="placarBrasil" name="placarBrasil" type="number" min="0" placeholder="Gols Brasil" required />
+            </label>
+            <label for="placarNoruega">
+              Placar Noruega
+              <input id="placarNoruega" name="placarNoruega" type="number" min="0" placeholder="Gols Noruega" required />
+            </label>
+          </div>
+
+          <button type="submit">Enviar palpite</button>
+        </form>
+      </div>
+
+      <div class="box payment">
+        <strong>Faça o depósito PIX</strong>
+        <p class="info">Valor fixo: <strong>R$ 5,00</strong>. Use a chave abaixo no seu aplicativo bancário e confirme o pagamento para validar seu palpite.</p>
+        <div class="key-row">
+          <span class="key-value" id="pixKey">859964053</span>
+          <button class="copy" id="copyButton" type="button">Copiar chave</button>
+        </div>
+        <p class="info">Após o PIX, mantenha o comprovante e baixe a planilha de palpites para conferir quem apostou 3x0 ou outros valores.</p>
+        <a class="download-link" href="palpites-brasil-noruega.csv" download>
+          Baixar planilha de palpites
+        </a>
+      </div>
+
+      <div class="box success" id="successMessage"></div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('palpiteForm');
+    const successMessage = document.getElementById('successMessage');
+    const copyButton = document.getElementById('copyButton');
+    const pixKey = document.getElementById('pixKey').textContent.trim();
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const brasil = document.getElementById('placarBrasil').value;
+      const noruega = document.getElementById('placarNoruega').value;
+
+      if (!nome || brasil === '' || noruega === '') {
+        successMessage.style.display = 'block';
+        successMessage.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+        successMessage.style.background = 'rgba(239, 68, 68, 0.12)';
+        successMessage.textContent = 'Por favor, preencha todos os campos antes de enviar o palpite.';
+        return;
+      }
+
+      successMessage.style.display = 'block';
+      successMessage.style.borderColor = 'rgba(22, 163, 74, 0.35)';
+      successMessage.style.background = 'rgba(22, 163, 74, 0.12)';
+      successMessage.textContent = `Obrigado, ${nome}! Seu palpite ${brasil} x ${noruega} foi registrado. Use a chave PIX ${pixKey} e baixe a planilha para ver os palpites 3x0 e outros resultados.`;
+      form.reset();
+    });
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pixKey);
+        copyButton.textContent = 'Copiado!';
+        setTimeout(() => { copyButton.textContent = 'Copiar chave'; }, 2200);
+      } catch (error) {
+        alert('Não foi possível copiar automaticamente. Selecione e copie a chave manualmente: ' + pixKey);
+      }
+    });
+  </script>
+</body>
+</html>
